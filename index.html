@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赵佳辉 | 人像 &amp; 风光摄影师</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter','Noto Serif SC',serif;
+      color:#1a1a1a;background:#0d0d0d;line-height:1.7;
+      -webkit-font-smoothing:antialiased;overflow-x:hidden
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    ::selection{background:#c8966c;color:#fff}
+
+    /* ============================================
+       SCROLLBAR
+       ============================================ */
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:#0d0d0d}
+    ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#555}
+
+    /* ============================================
+       CURSOR FOLLOWER (hidden on mobile)
+       ============================================ */
+    .cursor{
+      position:fixed;width:40px;height:40px;border:1.5px solid rgba(200,150,108,.6);
+      border-radius:50%;pointer-events:none;z-index:9999;transition:transform .08s;
+      transform:translate(-50%,-50%);opacity:0;mix-blend-mode:difference
+    }
+    .cursor.active{transform:translate(-50%,-50%) scale(2);background:rgba(200,150,108,.15);border-color:transparent}
+    @media (max-width:768px){.cursor{display:none}}
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    nav{
+      position:fixed;top:0;width:100%;z-index:1000;
+      background:rgba(13,13,13,0);backdrop-filter:blur(0);
+      border-bottom:1px solid transparent;
+      transition:all .4s cubic-bezier(.4,0,.2,1)
+    }
+    nav.scrolled{background:rgba(13,13,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+    nav .inner{
+      max-width:1320px;margin:0 auto;padding:0 40px;
+      display:flex;align-items:center;justify-content:space-between;height:72px
+    }
+    nav .logo{
+      font-family:'Noto Serif SC',serif;font-weight:700;font-size:1.2rem;
+      color:#fff;letter-spacing:3px;position:relative
+    }
+    nav .logo::after{
+      content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;
+      background:#c8966c;transition:width .35s
+    }
+    nav .logo:hover::after{width:100%}
+    nav ul{display:flex;gap:36px;list-style:none}
+    nav ul a{
+      font-size:.8rem;color:rgba(255,255,255,.6);letter-spacing:2px;
+      text-transform:uppercase;font-weight:400;transition:color .3s;position:relative
+    }
+    nav ul a::after{
+      content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:0;height:1px;
+      background:#c8966c;transition:width .3s
+    }
+    nav ul a:hover{color:#fff}
+    nav ul a:hover::after{width:100%}
+    .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+    .nav-toggle span{width:24px;height:1.5px;background:#fff;transition:all .3s}
+    @media (max-width:768px){
+      nav ul{display:none;position:fixed;top:0;right:0;width:100%;height:100vh;
+        background:rgba(13,13,13,.98);flex-direction:column;align-items:center;
+        justify-content:center;gap:40px}
+      nav ul.open{display:flex}
+      nav ul a{font-size:1rem}
+      .nav-toggle{display:flex}
+    }
+
+    /* ============================================
+       HERO — Stacked parallax layers
+       ============================================ */
+    #hero{
+      height:100vh;position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center
+    }
+    #hero .parallax-bg{
+      position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1920&q=85') center/cover no-repeat;
+      will-change:transform
+    }
+    #hero .gradient-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.7) 100%)
+    }
+    #hero .vignette{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.4) 100%)
+    }
+    #hero .content{position:relative;text-align:center;color:#fff;padding:0 24px;z-index:2}
+    #hero .content .tagline{
+      font-size:.8rem;letter-spacing:8px;text-transform:uppercase;
+      color:rgba(255,255,255,.5);margin-bottom:28px;font-weight:300;
+      animation:fadeInUp .8s ease both
+    }
+    #hero .content h1{
+      font-family:'Noto Serif SC',serif;
+      font-size:clamp(3rem,8vw,6rem);font-weight:900;
+      margin-bottom:20px;line-height:1.15;letter-spacing:2px;
+      animation:fadeInUp .8s .15s ease both
+    }
+    #hero .content h1 em{font-style:normal;color:#c8966c}
+    #hero .content p{
+      font-size:1.1rem;color:rgba(255,255,255,.6);max-width:480px;
+      margin:0 auto 44px;font-weight:300;
+      animation:fadeInUp .8s .3s ease both
+    }
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .btn{
+      display:inline-block;padding:15px 44px;border-radius:50px;
+      font-weight:500;font-size:.82rem;letter-spacing:2px;
+      transition:all .35s cubic-bezier(.4,0,.2,1);cursor:pointer;border:none;text-transform:uppercase
+    }
+    .btn-primary{background:#c8966c;color:#fff}
+    .btn-primary:hover{background:#b8855e;transform:translateY(-3px);box-shadow:0 12px 32px rgba(200,150,108,.3)}
+    .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);margin-left:14px}
+    .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06);transform:translateY(-3px)}
+    #hero .btn-group{animation:fadeInUp .8s .45s ease both}
+    #hero .scroll-indicator{
+      position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;
+      display:flex;flex-direction:column;align-items:center;gap:10px
+    }
+    #hero .scroll-indicator span{font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:3px;text-transform:uppercase}
+    #hero .scroll-indicator .line{width:1px;height:40px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+    #hero .scroll-indicator .line::after{
+      content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+      background:#fff;animation:scrollLine 2s ease-in-out infinite
+    }
+    @keyframes scrollLine{0%{top:-100%}60%{top:100%}100%{top:100%}}
+
+    /* ============================================
+       SECTION SHARED
+       ============================================ */
+    section{padding:140px 40px;position:relative}
+    .inner{max-width:1200px;margin:0 auto}
+    .section-eyebrow{
+      font-size:.75rem;letter-spacing:5px;text-transform:uppercase;
+      color:#c8966c;margin-bottom:16px;font-weight:500
+    }
+    .section-heading{
+      font-family:'Noto Serif SC',serif;font-size:clamp(2rem,5vw,3rem);
+      font-weight:700;margin-bottom:20px;color:#fff
+    }
+    .section-desc{
+      font-size:1rem;color:rgba(255,255,255,.5);max-width:520px;line-height:1.8
+    }
+    .section-header{margin-bottom:64px}
+
+    /* ============================================
+       ABOUT
+       ============================================ */
+    #about{background:#111}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .about-img{position:relative}
+    .about-img .main{
+      width:100%;height:520px;object-fit:cover;border-radius:2px;
+      box-shadow:0 30px 80px rgba(0,0,0,.4)
+    }
+    .about-img .badge{
+      position:absolute;bottom:-24px;right:-24px;background:#c8966c;color:#fff;
+      padding:28px 32px;border-radius:2px;font-size:.85rem;text-align:center;
+      font-weight:600;letter-spacing:1px;line-height:1.5
+    }
+    .about-img .badge big{display:block;font-size:2.4rem;font-weight:900;font-family:'Noto Serif SC',serif}
+    .about-text h3{font-family:'Noto Serif SC',serif;font-size:1.8rem;color:#fff;margin-bottom:24px}
+    .about-text p{color:rgba(255,255,255,.55);margin-bottom:20px;font-size:.95rem}
+    .about-text .stats{display:flex;gap:48px;margin-top:36px;padding-top:36px;border-top:1px solid rgba(255,255,255,.06)}
+    .about-text .stats .n{font-size:2.2rem;font-weight:700;color:#c8966c;font-family:'Noto Serif SC',serif}
+    .about-text .stats .l{font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase}
+    @media (max-width:768px){.about-grid{grid-template-columns:1fr;gap:40px}.about-img .main{height:320px}.about-img .badge{bottom:-16px;right:-16px;padding:20px 24px}}
+
+    /* ============================================
+       GALLERY + LIGHTBOX
+       ============================================ */
+    #gallery{background:#0d0d0d}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+    .gallery-grid .gi{
+      position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3
+    }
+    .gallery-grid .gi.wide{grid-column:span 2}
+    .gallery-grid .gi.tall{grid-row:span 2}
+    .gallery-grid .gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+    .gallery-grid .gi:hover img{transform:scale(1.04)}
+    .gallery-grid .gi .cap{
+      position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75) 100%);
+      opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:24px;
+      color:#fff;font-size:.9rem;font-weight:300;letter-spacing:2px
+    }
+    .gallery-grid .gi:hover .cap{opacity:1}
+    @media (max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid .gi.wide{grid-column:span 1}}
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.96);
+      display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
+      transition:opacity .35s
+    }
+    .lightbox.open{opacity:1;pointer-events:auto}
+    .lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:2px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+    .lightbox .close{
+      position:absolute;top:32px;right:40px;color:#fff;font-size:2rem;cursor:pointer;
+      width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,.15);border-radius:50%;transition:all .25s;z-index:1
+    }
+    .lightbox .close:hover{background:rgba(255,255,255,.1);border-color:#fff}
+    .lightbox .nav-arrow{
+      position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:2rem;
+      cursor:pointer;width:56px;height:56px;display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,.15);border-radius:50%;transition:all .25s;z-index:1;background:rgba(0,0,0,.3)
+    }
+    .lightbox .nav-arrow:hover{background:rgba(255,255,255,.1);border-color:#fff}
+    .lightbox .prev{left:24px}
+    .lightbox .next{right:24px}
+    .lightbox .caption{
+      position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+      color:rgba(255,255,255,.6);font-size:.85rem;letter-spacing:2px;font-weight:300
+    }
+
+    /* ============================================
+       SERVICES
+       ============================================ */
+    #services{background:#111}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.04)}
+    .svc-card{
+      background:#111;padding:56px 36px;text-align:center;transition:all .4s;
+      position:relative;overflow:hidden
+    }
+    .svc-card::before{
+      content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+      background:linear-gradient(90deg,transparent,#c8966c,transparent);opacity:0;transition:opacity .4s
+    }
+    .svc-card:hover::before{opacity:1}
+    .svc-card:hover{background:#1a1a1a;transform:translateY(-4px)}
+    .svc-card .num{font-family:'Noto Serif SC',serif;font-size:3rem;font-weight:900;color:#1a1a1a;margin-bottom:-24px;transition:color .4s}
+    .svc-card:hover .num{color:#2a1a10}
+    .svc-card .ico{font-size:2.6rem;margin-bottom:20px}
+    .svc-card h4{color:#fff;font-size:1.1rem;margin-bottom:12px;letter-spacing:1px}
+    .svc-card p{color:rgba(255,255,255,.45);font-size:.88rem;line-height:1.7}
+    @media (max-width:768px){.svc-grid{grid-template-columns:1fr}}
+
+    /* ============================================
+       TESTIMONIALS
+       ============================================ */
+    #testimonials{background:#0d0d0d}
+    .testimonial-slider{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;-webkit-overflow-scrolling:touch}
+    .testimonial-slider::-webkit-scrollbar{height:4px}
+    .testimonial-slider::-webkit-scrollbar-track{background:rgba(255,255,255,.02)}
+    .testimonial-slider::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+    .testimonial-slider::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+    .testimonial{
+      flex:0 0 380px;scroll-snap-align:start;
+      background:#151515;border:1px solid rgba(255,255,255,.04);border-radius:2px;
+      padding:40px 32px;transition:all .3s
+    }
+    .testimonial:hover{border-color:rgba(200,150,108,.2)}
+    .testimonial .stars{color:#c8966c;font-size:1rem;letter-spacing:2px;margin-bottom:20px}
+    .testimonial q{color:rgba(255,255,255,.65);font-size:.92rem;line-height:1.8;font-style:italic;quotes:none}
+    .testimonial .author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.05)}
+    .testimonial .author .av{width:44px;height:44px;border-radius:50%;object-fit:cover}
+    .testimonial .author .nm{color:#fff;font-size:.9rem;font-weight:600}
+    .testimonial .author .rl{color:rgba(255,255,255,.35);font-size:.78rem}
+    @media (max-width:768px){.testimonial{flex:0 0 85vw}}
+
+    /* ============================================
+       BOOKING / CONTACT
+       ============================================ */
+    #contact{background:#111}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+    .contact-info h3{font-family:'Noto Serif SC',serif;font-size:1.8rem;color:#fff;margin-bottom:20px}
+    .contact-info p{color:rgba(255,255,255,.5);margin-bottom:36px;line-height:1.8}
+    .contact-info .detail{margin-bottom:24px;display:flex;align-items:center;gap:16px;color:rgba(255,255,255,.6);font-size:.9rem}
+    .contact-info .detail .ic{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .contact-form{display:flex;flex-direction:column;gap:18px}
+    .contact-form input,.contact-form textarea,.contact-form select{
+      width:100%;padding:16px 20px;background:#151515;border:1px solid rgba(255,255,255,.08);
+      color:#fff;font-size:.9rem;border-radius:2px;outline:none;transition:all .3s;
+      font-family:'Inter',sans-serif;resize:vertical
+    }
+    .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:#c8966c}
+    .contact-form textarea{min-height:130px}
+    .contact-form button{align-self:flex-start}
+    .social-row{display:flex;gap:20px;margin-top:16px}
+    .social-row a{
+      width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.1);
+      display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);
+      font-size:1rem;transition:all .3s
+    }
+    .social-row a:hover{border-color:#c8966c;color:#c8966c;transform:translateY(-3px)}
+    @media (max-width:768px){.contact-grid{grid-template-columns:1fr;gap:48px}}
+
+    /* ============================================
+       INSTAGRAM STRIP
+       ============================================ */
+    .insta-strip{display:grid;grid-template-columns:repeat(6,1fr)}
+    .insta-strip a{position:relative;overflow:hidden;aspect-ratio:1/1}
+    .insta-strip a img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .insta-strip a:hover img{transform:scale(1.06)}
+    .insta-strip a::after{
+      content:'';position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:0;transition:opacity .3s
+    }
+    .insta-strip a:hover::after{opacity:1}
+    @media (max-width:768px){.insta-strip{grid-template-columns:repeat(3,1fr)}}
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer{background:#0a0a0a;text-align:center;padding:48px 40px 32px}
+    footer .flogo{font-family:'Noto Serif SC',serif;font-weight:700;color:#fff;font-size:1.2rem;letter-spacing:4px;margin-bottom:16px}
+    footer p{color:rgba(255,255,255,.25);font-size:.78rem;letter-spacing:1px}
+    footer .links{display:flex;gap:28px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+    footer .links a{color:rgba(255,255,255,.35);font-size:.8rem;letter-spacing:1px;transition:color .3s}
+    footer .links a:hover{color:#c8966c}
+
+    /* ============================================
+       BACK TO TOP
+       ============================================ */
+    .back-to-top{
+      position:fixed;bottom:40px;right:40px;width:48px;height:48px;
+      border-radius:50%;background:#c8966c;color:#fff;display:flex;align-items:center;justify-content:center;
+      font-size:1.2rem;cursor:pointer;z-index:500;opacity:0;transform:translateY(20px);
+      transition:all .35s cubic-bezier(.4,0,.2,1);pointer-events:none;box-shadow:0 8px 24px rgba(200,150,108,.3)
+    }
+    .back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+    .back-to-top:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(200,150,108,.4)}
+
+    /* ============================================
+       ANIMATIONS ON SCROLL
+       ============================================ */
+    .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ============================================
+       RESPONSIVE GLOBAL
+       ============================================ */
+    @media (max-width:768px){
+      section{padding:80px 20px}
+      .btn-ghost{margin-left:0;margin-top:12px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <div class="inner">
+      <a href="#hero" class="logo">ZHAO JIAHUI</a>
+      <ul id="nav-menu">
+        <li><a href="#hero" data-nav>首页</a></li>
+        <li><a href="#about" data-nav>关于</a></li>
+        <li><a href="#gallery" data-nav>作品</a></li>
+        <li><a href="#services" data-nav>服务</a></li>
+        <li><a href="#testimonials" data-nav>评价</a></li>
+        <li><a href="#contact" data-nav>联系</a></li>
+      </ul>
+      <div class="nav-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section id="hero">
+    <div class="parallax-bg" id="parallax-bg"></div>
+    <div class="gradient-overlay"></div>
+    <div class="vignette"></div>
+    <div class="content">
+      <p class="tagline">Fine Art Photography</p>
+      <h1>光影为笔<br><em>岁月成诗</em></h1>
+      <p>用镜头捕捉灵魂深处的光。十年专注人像与风光摄影，让每一帧都成为值得珍藏的艺术品。</p>
+      <div class="btn-group">
+        <a href="#gallery" class="btn btn-primary">探索作品</a>
+        <a href="#contact" class="btn btn-ghost">预约拍摄</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>向下探索</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT
+       ============================================ -->
+  <section id="about">
+    <div class="inner">
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <img class="main" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=85" alt="赵佳辉工作照">
+          <div class="badge"><big>14</big>年经验</div>
+        </div>
+        <div class="about-text reveal">
+          <p class="section-eyebrow">About Me</p>
+          <h3>赵佳辉，用快门抒写故事的人</h3>
+          <p>
+            2012 年，我辞去设计师的工作，背着一台尼康 FM2 踏上了西藏的旅途。
+            那一次，我在海拔 5000 米的垭口等到了此生最美的日出——也是那一刻，
+            我决定将余生交给摄影。
+          </p>
+          <p>
+            此后十余年，我的足迹遍布六大洲。从冰岛的极光到非洲的草原，
+            从巴黎街头的咖啡香到京都寺庙的静谧——我始终相信，
+            <strong style="color:rgba(255,255,255,.8)">最好的照片不是拍出来的，是等出来的。</strong>
+          </p>
+          <p>
+            作品曾刊登于《国家地理》《孤独星球》《摄影之友》，并多次在平遥国际摄影节展出。
+          </p>
+          <div class="stats">
+            <div><div class="n">500+</div><div class="l">拍摄项目</div></div>
+            <div><div class="n">28</div><div class="l">国家足迹</div></div>
+            <div><div class="n">9</div><div class="l">国际奖项</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY
+       ============================================ -->
+  <section id="gallery">
+    <div class="inner">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Portfolio</p>
+        <h2 class="section-heading">精选作品</h2>
+        <p class="section-desc">每一张照片背后，都有一段独特的故事和等待的光线。</p>
+      </div>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gi wide tall" data-src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&q=85" data-caption="人像 · 北京胡同">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=85" alt="人像 · 北京胡同" loading="lazy">
+        <div class="cap">人像 · 北京胡同</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=85" data-caption="风光 · 川西稻城">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=85" alt="风光 · 川西稻城" loading="lazy">
+        <div class="cap">风光 · 川西</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85" data-caption="风光 · 冰岛冰川">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=85" alt="风光 · 冰岛冰川" loading="lazy">
+        <div class="cap">风光 · 冰岛</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=85" data-caption="自然 · 原始森林">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=85" alt="自然 · 原始森林" loading="lazy">
+        <div class="cap">自然 · 森林</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=85" data-caption="城市 · 上海外滩">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=85" alt="城市 · 上海外滩" loading="lazy">
+        <div class="cap">城市 · 上海</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=85" data-caption="海景 · 日落时分">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&q=85" alt="海景 · 日落时分" loading="lazy">
+        <div class="cap">海景 · 日落</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=85" data-caption="风光 · 北海道雪景">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=85" alt="风光 · 北海道" loading="lazy">
+        <div class="cap">风光 · 北海道</div>
+      </div>
+      <div class="gi" data-src="https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=85" data-caption="建筑 · 古典对称">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=85" alt="建筑 · 古典对称" loading="lazy">
+        <div class="cap">建筑 · 古典</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="close" id="lb-close">&times;</div>
+    <div class="nav-arrow prev" id="lb-prev">&#8592;</div>
+    <div class="nav-arrow next" id="lb-next">&#8594;</div>
+    <img src="" alt="" id="lb-img">
+    <div class="caption" id="lb-caption"></div>
+  </div>
+
+  <!-- ============================================
+       SERVICES
+       ============================================ -->
+  <section id="services">
+    <div class="inner">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Services</p>
+        <h2 class="section-heading">拍摄服务</h2>
+        <p class="section-desc">从前期沟通到后期精修，全流程把控每一个细节，确保成片品质。</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card reveal">
+          <div class="num">01</div>
+          <div class="ico">📷</div>
+          <h4>人像写真</h4>
+          <p>个人写真、情侣照、家庭合影、毕业照。<br>善于引导情绪，捕捉自然瞬间。</p>
+        </div>
+        <div class="svc-card reveal">
+          <div class="num">02</div>
+          <div class="ico">🌏</div>
+          <h4>旅拍跟拍</h4>
+          <p>国内外旅行跟拍，定制专属路线。<br>在最美的地方，留下最美的你。</p>
+        </div>
+        <div class="svc-card reveal">
+          <div class="num">03</div>
+          <div class="ico">💼</div>
+          <h4>商业摄影</h4>
+          <p>产品静物、品牌形象、活动纪实。<br>专业布光与后期，助力品牌表达。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TESTIMONIALS
+       ============================================ -->
+  <section id="testimonials">
+    <div class="inner">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Testimonials</p>
+        <h2 class="section-heading">客户心声</h2>
+        <p class="section-desc">每一份信任都弥足珍贵，每一次快门都承载期待。</p>
+      </div>
+    </div>
+    <div class="testimonial-slider" style="padding:0 40px">
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <q>赵佳辉是我见过最用心的摄影师。他会在拍摄前花大量时间了解我们的故事，
+        然后把这些情绪都融入画面中。拿到成片的那一刻，我哭了。</q>
+        <div class="author">
+          <img class="av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="">
+          <div><div class="nm">林小雨</div><div class="rl">个人写真客户</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <q>和团队一起去冰岛旅拍，赵佳辉不仅技术过硬，路线也规划得滴水不漏。
+        极光下的那组照片，已经成了我们公司的年度形象照。</q>
+        <div class="author">
+          <img class="av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="">
+          <div><div class="nm">王泽宇</div><div class="rl">品牌创始人</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <q>我们的婚礼因为疫情一推再推，赵佳辉耐心地陪我们改了三次档期。
+        当天的每一张照片都超出预期——他拍的不仅是画面，是那个时刻的温度。</q>
+        <div class="author">
+          <img class="av" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="">
+          <div><div class="nm">赵思涵 &amp; 刘洋</div><div class="rl">婚礼跟拍客户</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <q>产品上线前急需一组高质量静物照，赵佳辉三天内从拍摄到精修全部交付。
+        成片质感远超预期，直接帮我们把转化率拉高了 30%。</q>
+        <div class="author">
+          <img class="av" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="">
+          <div><div class="nm">周铭</div><div class="rl">电商品牌主理人</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <q>备考压力大的时候想拍一组证件照和形象照，赵佳辉特别耐心，帮我挑衣服、调光线，
+        拍出来的照片既正式又不呆板。后来面试简历上的照片还被面试官夸了，上岸后第一时间来还愿！</q>
+        <div class="author">
+          <img class="av" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=100&q=80" alt="">
+          <div><div class="nm">张金涛</div><div class="rl">考公人 · 25岁</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <q>作为一家上市公司的创始人，我对品牌形象要求很高。赵佳辉为我们团队拍的
+        形象照和企业宣传片，质感完全不输 4A 公司。25 岁能有这样的审美和专业度，前途无量。</q>
+        <div class="author">
+          <img class="av" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80" alt="">
+          <div><div class="nm">王琛深</div><div class="rl">上市公司CEO · 25岁</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT
+       ============================================ -->
+  <section id="contact">
+    <div class="inner">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-heading">预约拍摄</h2>
+        <p class="section-desc">好的合作始于充分沟通。请告诉我您的需求，我会在 24 小时内回复。</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>让我们聊聊您的想法</h3>
+          <p>无论您是个人约拍、商业合作，还是想聊聊摄影——都欢迎随时联系我。</p>
+          <div class="detail"><div class="ic">📍</div><div>北京市朝阳区酒仙桥路 4 号 · 798 艺术区</div></div>
+          <div class="detail"><div class="ic">📧</div><div>chenmo@example.com</div></div>
+          <div class="detail"><div class="ic">📱</div><div>+86 138-0000-0000</div></div>
+          <div class="social-row">
+            <a href="#" title="微信">微</a>
+            <a href="#" title="微博">博</a>
+            <a href="#" title="Instagram">IG</a>
+            <a href="#" title="小红书">红</a>
+          </div>
+        </div>
+        <form class="contact-form reveal" onsubmit="event.preventDefault();alert('感谢您的留言！我会尽快回复。')">
+          <input type="text" placeholder="您的姓名" required>
+          <input type="email" placeholder="电子邮箱" required>
+          <input type="tel" placeholder="手机号码">
+          <select>
+            <option value="">拍摄类型</option>
+            <option>人像写真</option>
+            <option>旅拍跟拍</option>
+            <option>商业摄影</option>
+            <option>其他</option>
+          </select>
+          <textarea placeholder="请描述您的需求（时间、地点、风格偏好等）" required></textarea>
+          <button type="submit" class="btn btn-primary">发送消息</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       INSTA STRIP
+       ============================================ -->
+  <div class="insta-strip">
+    <a href="#"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&q=80" alt="" loading="lazy"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=400&q=80" alt="" loading="lazy"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&q=80" alt="" loading="lazy"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&q=80" alt="" loading="lazy"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=80" alt="" loading="lazy"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80" alt="" loading="lazy"></a>
+  </div>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer>
+    <div class="flogo">ZHAO JIAHUI</div>
+    <div class="links">
+      <a href="#hero">首页</a>
+      <a href="#about">关于</a>
+      <a href="#gallery">作品</a>
+      <a href="#services">服务</a>
+      <a href="#contact">联系</a>
+    </div>
+    <p>&copy; 2026 赵佳辉 · Chen Mo Photography. All rights reserved.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <div class="back-to-top" id="back-to-top">↑</div>
+
+  <script>
+    /* ============================================
+       CUSTOM CURSOR
+       ============================================ */
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      cursor.style.opacity = '1';
+    });
+    document.querySelectorAll('a, button, .gi, .nav-toggle').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+
+    /* ============================================
+       NAV — scroll, mobile toggle, close on link
+       ============================================ */
+    const nav = document.getElementById('nav');
+    const navMenu = document.getElementById('nav-menu');
+    const navToggle = document.getElementById('nav-toggle');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+    navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        const el = document.querySelector(link.getAttribute('href'));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* ============================================
+       PARALLAX HERO
+       ============================================ */
+    const parallaxBg = document.getElementById('parallax-bg');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight) {
+        parallaxBg.style.transform = `translateY(${scrolled * 0.4}px) scale(${1 + scrolled * 0.0003})`;
+      }
+    });
+
+    /* ============================================
+       LIGHTBOX
+       ============================================ */
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    let currentItems = [];
+    let currentIndex = 0;
+
+    document.querySelectorAll('.gallery-grid .gi').forEach((item, i) => {
+      item.addEventListener('click', () => {
+        currentItems = [...document.querySelectorAll('.gallery-grid .gi')];
+        currentIndex = i;
+        openLightbox(item);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function openLightbox(item) {
+      lbImg.src = item.dataset.src;
+      lbCaption.textContent = item.dataset.caption || '';
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.getElementById('lb-next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % currentItems.length;
+      openLightbox(currentItems[currentIndex]);
+    });
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
+      openLightbox(currentItems[currentIndex]);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % currentItems.length; openLightbox(currentItems[currentIndex]); }
+      if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length; openLightbox(currentItems[currentIndex]); }
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ============================================
+       SCROLL REVEAL (IntersectionObserver)
+       ============================================ */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ============================================
+       BACK TO TOP
+       ============================================ */
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 600);
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
